@@ -1,0 +1,17 @@
+{
+  "name": "retos-2-horas",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "datos": "node scripts/build-data.mjs",
+    "hibridos": "node scripts/cargar-hibridos.mjs",
+    "nova-login": "node scripts/nova-login.mjs",
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "dev": "node --watch --watch-path=server.mjs --watch-path=src --env-file-if-exists=.env server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0"
+  }
+}

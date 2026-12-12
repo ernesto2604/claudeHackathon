@@ -1,0 +1,25 @@
+{
+  "personas": 200,
+  "etapas": 788,
+  "empresas": 655,
+  "relaciones": 415,
+  "cercania": {
+    "Débil": 291,
+    "Media": 123,
+    "Fuerte": 1
+  },
+  "confianza": {
+    "No": 196,
+    "Quizá": 155,
+    "Sí": 64
+  },
+  "buscanTrabajarJuntos": 74,
+  "independientes": 55,
+  "independientesQueLoBuscan": 54,
+  "pagarian": 81,
+  "redBaja": 100,
+  "buscanMentor": 62,
+  "aceptanEntrevista": 80,
+  "conSkills": 153,
+  "sinContactosEnKit": 15
+}

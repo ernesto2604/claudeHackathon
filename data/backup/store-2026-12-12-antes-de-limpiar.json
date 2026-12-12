@@ -1,0 +1,619 @@
+{
+ "usuarios": {
+  "U-782d2c": {
+   "id": "U-782d2c",
+   "real": true,
+   "nombre": "Ernesto",
+   "ciudad": "Madrid",
+   "remoto": true,
+   "area": "Tecnología",
+   "rol": "Generative AI Engineer",
+   "seniority": "Junior",
+   "objetivos": [
+    "Cambiar de trabajo",
+    "Aprender de gente de mi sector",
+    "Encontrar mentor/a"
+   ],
+   "busca": "Busco gente que me pueda ayudar a encontrar mi primer trabajo",
+   "horas": 4,
+   "acepta": true,
+   "puedeAyudar": [
+    "Presentar a gente de mi red"
+   ],
+   "mentoria": "",
+   "skills": [
+    {
+     "id": "programacion",
+     "fuente": "lo que declaraste"
+    },
+    {
+     "id": "fullstack",
+     "fuente": "lo que declaraste"
+    },
+    {
+     "id": "ia_ml",
+     "fuente": "lo que declaraste"
+    },
+    {
+     "id": "producto",
+     "fuente": "lo que declaraste"
+    },
+    {
+     "id": "emprendimiento",
+     "fuente": "lo que declaraste"
+    }
+   ],
+   "creado": "2026-12-11T21:46:31.613Z"
+  }
+ },
+ "retos": {
+  "T-73d8a2": {
+   "titulo": "Pagos que no se pierden: el reto de Cobrify en hora punta",
+   "contexto": "Cobrify es una empresa ficticia que permite a pequeñas tiendas cobrar con enlace de pago y recibir el dinero al instante. Durante una campaña de rebajas, el 3% de los pagos se quedó en estado pendiente y varias tiendas reclamaron cobros duplicados. El equipo técnico sospecha de los reintentos automáticos y de la caída de un servicio en la nube. Tu equipo tiene dos horas para proponer cómo evitarlo la próxima vez.",
+   "objetivo": "Diseñar un plan para que ningún pago se pierda ni se cobre dos veces cuando el tráfico se multiplica por diez, y demostrar con datos dónde falló el sistema anterior.",
+   "entregable": "Un documento de una a dos páginas con: un diagrama de la arquitectura propuesta, el contrato de la API de creación de pago con reintentos seguros, un panel de tres indicadores clave de salud y un plan de despliegue en la nube con pasos de recuperación ante caídas.",
+   "restricciones": [
+    "Dos horas en total, sin escribir código de producción: solo diseño, pseudocódigo y esquemas.",
+    "El presupuesto de infraestructura no puede subir más de un 20% respecto al actual.",
+    "Los pagos deben confirmarse al comerciante en menos de 3 segundos en el 99% de los casos.",
+    "Solo se dispone de un extracto ficticio de 500 transacciones de la campaña con fecha, estado, importe y número de reintentos.",
+    "Cada decisión importante debe quedar justificada en una frase."
+   ],
+   "ambiguedad": "No se sabe si prima más evitar cualquier cobro duplicado, aunque algunos pagos tarden más en confirmarse, o confirmar siempre rápido y compensar después los duplicados. El equipo debe decidir qué prioriza y defenderlo.",
+   "ofrece": [
+    "Aprender de gente de mi sector",
+    "Ganar visibilidad",
+    "Conocer gente en mi ciudad",
+    "Cambiar de trabajo"
+   ],
+   "roles": [
+    {
+     "titulo": "Ingeniero/a backend senior de pagos",
+     "nivel": "Senior",
+     "responsabilidad": "Diseñar la API de pagos y la lógica de reintentos para evitar pérdidas y duplicados, y desplegarla de forma fiable en la nube.",
+     "imprescindibles": [
+      "backend",
+      "cloud"
+     ],
+     "deseables": [
+      "pagos",
+      "datos"
+     ],
+     "id": "r1"
+    },
+    {
+     "titulo": "Analista de datos",
+     "nivel": "Intermedio",
+     "responsabilidad": "Analizar el extracto de transacciones, encontrar el patrón de los fallos y definir los indicadores del panel.",
+     "imprescindibles": [
+      "datos"
+     ],
+     "deseables": [
+      "pagos"
+     ],
+     "id": "r2"
+    },
+    {
+     "titulo": "Responsable de producto de pagos",
+     "nivel": "Mánager",
+     "responsabilidad": "Aclarar qué necesita el comerciante, decidir la prioridad ante la ambigüedad y ordenar el plan de despliegue.",
+     "imprescindibles": [
+      "producto",
+      "pagos"
+     ],
+     "deseables": [
+      "comunicacion"
+     ],
+     "id": "r3"
+    }
+   ],
+   "tareas": [
+    {
+     "titulo": "Analizar el extracto de la campaña",
+     "descripcion": "Revisar las 500 transacciones, localizar cuántos pagos quedaron pendientes o duplicados y relacionarlos con los reintentos y las horas de más carga.",
+     "rol": "Analista de datos",
+     "habilidad": "datos",
+     "minuto": 0,
+     "rolId": "r2"
+    },
+    {
+     "titulo": "Definir qué es un buen pago para el comerciante",
+     "descripcion": "Explicar cómo viven los comercios un pago pendiente o duplicado y proponer el orden de prioridades, resolviendo la ambigüedad con el equipo.",
+     "rol": "Responsable de producto de pagos",
+     "habilidad": "pagos",
+     "minuto": 15,
+     "rolId": "r3"
+    },
+    {
+     "titulo": "Diseñar la API de creación de pago con reintentos seguros",
+     "descripcion": "Definir endpoints, claves de idempotencia, estados del pago y qué respuesta recibe quien reintenta una petición.",
+     "rol": "Ingeniero/a backend senior de pagos",
+     "habilidad": "backend",
+     "minuto": 35,
+     "rolId": "r1"
+    },
+    {
+     "titulo": "Conectar el diseño con las reglas del sector de pagos",
+     "descripcion": "Revisar cómo deben tratarse las conciliaciones, las devoluciones y los cobros duplicados según las prácticas habituales en pagos y proponer el flujo de compensación.",
+     "rol": "Ingeniero/a backend senior de pagos",
+     "habilidad": "pagos",
+     "minuto": 55,
+     "rolId": "r1"
+    },
+    {
+     "titulo": "Plan de arquitectura y recuperación en la nube",
+     "descripcion": "Dibujar los servicios, el escalado ante diez veces más tráfico, el reparto entre zonas y los pasos para recuperarse si un servicio cae, respetando el límite de coste.",
+     "rol": "Ingeniero/a backend senior de pagos",
+     "habilidad": "cloud",
+     "minuto": 70,
+     "rolId": "r1"
+    },
+    {
+     "titulo": "Crear el panel de tres indicadores",
+     "descripcion": "Elegir tres indicadores como tasa de pagos pendientes, tiempo de confirmación y duplicados detectados, con umbrales de alerta basados en el extracto.",
+     "rol": "Analista de datos",
+     "habilidad": "datos",
+     "minuto": 85,
+     "rolId": "r2"
+    },
+    {
+     "titulo": "Presentar el plan y justificar decisiones",
+     "descripcion": "Reunir el documento final, explicar las decisiones clave en una frase cada una y preparar tres minutos de presentación.",
+     "rol": "Responsable de producto de pagos",
+     "habilidad": "producto",
+     "minuto": 100,
+     "rolId": "r3"
+    }
+   ],
+   "id": "T-73d8a2",
+   "ficticio": true,
+   "perfil": {
+    "empresa": "Fintech de pagos (ejemplo)",
+    "rol": "Senior Backend Engineer para pagos en tiempo real",
+    "imprescindibles": [
+     "backend",
+     "cloud"
+    ],
+    "deseables": [
+     "datos",
+     "pagos"
+    ],
+    "nivel": "Senior",
+    "sector": "Fintech / pagos",
+    "ciudad": "Madrid",
+    "remoto": true
+   },
+   "ciudad": "Madrid",
+   "remoto": true,
+   "creado": "2026-12-11T21:24:17.259Z",
+   "validacion": {
+    "errores": [],
+    "intentos": 1
+   },
+   "uso": {
+    "modelo": "claude-sonnet-5-5",
+    "entrada": 2364,
+    "salida": 1903
+   }
+  },
+  "T-02e992": {
+   "titulo": "El panel de cobros de la cooperativa Mercadillo Vivo",
+   "contexto": "Mercadillo Vivo es una cooperativa ficticia que reúne a 120 puestos de productores locales en tres ciudades. Hoy cobran en efectivo y por transferencia, y concilian todo a mano en hojas de cálculo. Quieren un prototipo que permita a cada puesto cobrar con el móvil y ver sus ventas. La directiva debe decidir en una semana si financia el proyecto completo.",
+   "objetivo": "Diseñar y construir en 2 horas un prototipo funcional de cobro desde el móvil y de panel de ventas para los puestos, con un plan claro para presentarlo a la directiva.",
+   "entregable": "Un prototipo navegable con una pantalla móvil para registrar un cobro, una API sencilla que guarde las ventas, un panel web con ventas por puesto y día, y una presentación de 5 minutos con plan de implantación en tres fases.",
+   "restricciones": [
+    "Solo se pueden usar datos de ejemplo inventados, nunca datos reales de clientes.",
+    "El prototipo debe funcionar sin pasarela de pago real: el cobro se simula.",
+    "Debe poder usarse con una mano y con mala conexión en el mercado.",
+    "La presentación no puede durar más de 5 minutos y debe entenderla alguien sin perfil técnico.",
+    "Cada persona debe entregar algo que funcione al final de las 2 horas, aunque sea simple."
+   ],
+   "ambiguedad": "La directiva no ha aclarado si los puestos pequeños pagarán una comisión por cobro o si la cooperativa asumirá el coste. El equipo debe decidir qué modelo asume y cómo afecta al diseño del producto y al mensaje a la directiva.",
+   "ofrece": [
+    "Cambiar de trabajo",
+    "Aprender de gente de mi sector",
+    "Conocer gente en mi ciudad",
+    "Preparar entrevistas con alguien de dentro",
+    "Ganar visibilidad"
+   ],
+   "roles": [
+    {
+     "titulo": "Ingeniero/a de despliegue en cliente (FDE)",
+     "nivel": "Junior",
+     "responsabilidad": "Construir el prototipo técnico de extremo a extremo: app móvil, API y panel web, y adaptarlo a lo que necesita el cliente.",
+     "imprescindibles": [
+      "programacion",
+      "backend",
+      "frontend",
+      "fullstack",
+      "movil"
+     ],
+     "deseables": [
+      "datos",
+      "ventas",
+      "customer_success",
+      "gestion_proyectos",
+      "pagos",
+      "comunicacion"
+     ],
+     "id": "r1"
+    },
+    {
+     "titulo": "Analista de datos y pagos",
+     "nivel": "Intermedio",
+     "responsabilidad": "Preparar los datos de ejemplo, definir las métricas del panel y valorar el modelo de comisiones y los riesgos de pago.",
+     "imprescindibles": [
+      "datos",
+      "pagos"
+     ],
+     "deseables": [
+      "finanzas"
+     ],
+     "id": "r2"
+    },
+    {
+     "titulo": "Responsable de cuenta y proyecto",
+     "nivel": "Senior",
+     "responsabilidad": "Entender la necesidad de la directiva, llevar el ritmo del equipo y preparar la propuesta comercial y la presentación.",
+     "imprescindibles": [
+      "ventas",
+      "customer_success",
+      "gestion_proyectos"
+     ],
+     "deseables": [
+      "comunicacion"
+     ],
+     "id": "r3"
+    }
+   ],
+   "tareas": [
+    {
+     "titulo": "Aclarar la necesidad con la directiva ficticia",
+     "descripcion": "Hacer preguntas al grupo, ordenar los objetivos de la cooperativa y repartir el trabajo con un plan de 2 horas.",
+     "rol": "Responsable de cuenta y proyecto",
+     "habilidad": "gestion_proyectos",
+     "minuto": 0,
+     "rolId": "r3"
+    },
+    {
+     "titulo": "Crear datos de ejemplo y métricas",
+     "descripcion": "Inventar un conjunto de ventas de 10 puestos durante 30 días y definir tres métricas clave para el panel.",
+     "rol": "Analista de datos y pagos",
+     "habilidad": "datos",
+     "minuto": 5,
+     "rolId": "r2"
+    },
+    {
+     "titulo": "Diseñar el flujo de cobro simulado",
+     "descripcion": "Definir los pasos de un cobro, los errores posibles y cómo se simula la confirmación sin pasarela real.",
+     "rol": "Analista de datos y pagos",
+     "habilidad": "pagos",
+     "minuto": 20,
+     "rolId": "r2"
+    },
+    {
+     "titulo": "Montar la base del programa",
+     "descripcion": "Elegir el lenguaje, crear el repositorio y definir la estructura de datos de puestos y ventas.",
+     "rol": "Ingeniero/a de despliegue en cliente (FDE)",
+     "habilidad": "programacion",
+     "minuto": 10,
+     "rolId": "r1"
+    },
+    {
+     "titulo": "Construir la API de ventas",
+     "descripcion": "Crear los puntos de acceso para registrar un cobro y consultar ventas por puesto y día.",
+     "rol": "Ingeniero/a de despliegue en cliente (FDE)",
+     "habilidad": "backend",
+     "minuto": 25,
+     "rolId": "r1"
+    },
+    {
+     "titulo": "Construir el panel web",
+     "descripcion": "Hacer una página con ventas por puesto y día, conectada a la API.",
+     "rol": "Ingeniero/a de despliegue en cliente (FDE)",
+     "habilidad": "frontend",
+     "minuto": 50,
+     "rolId": "r1"
+    },
+    {
+     "titulo": "Pantalla móvil de cobro",
+     "descripcion": "Crear una pantalla para móvil con importe, confirmación y recibo, pensada para usarse con una mano.",
+     "rol": "Ingeniero/a de despliegue en cliente (FDE)",
+     "habilidad": "movil",
+     "minuto": 60,
+     "rolId": "r1"
+    },
+    {
+     "titulo": "Conectar todas las piezas",
+     "descripcion": "Probar el recorrido completo desde el cobro en el móvil hasta verlo en el panel y corregir fallos.",
+     "rol": "Ingeniero/a de despliegue en cliente (FDE)",
+     "habilidad": "fullstack",
+     "minuto": 80,
+     "rolId": "r1"
+    },
+    {
+     "titulo": "Decidir el modelo de comisión",
+     "descripcion": "Comparar dos opciones de comisión, elegir una y justificarla ante la directiva.",
+     "rol": "Responsable de cuenta y proyecto",
+     "habilidad": "ventas",
+     "minuto": 40,
+     "rolId": "r3"
+    },
+    {
+     "titulo": "Plan de acompañamiento a los puestos",
+     "descripcion": "Definir cómo se formará a los productores en la primera semana y cómo se recogerán sus dudas.",
+     "rol": "Responsable de cuenta y proyecto",
+     "habilidad": "customer_success",
+     "minuto": 70,
+     "rolId": "r3"
+    },
+    {
+     "titulo": "Preparar la presentación de 5 minutos",
+     "descripcion": "Escribir el mensaje, ordenar las diapositivas y ensayar con un lenguaje claro para no técnicos.",
+     "rol": "Responsable de cuenta y proyecto",
+     "habilidad": "comunicacion",
+     "minuto": 95,
+     "rolId": "r3"
+    }
+   ],
+   "id": "T-02e992",
+   "ficticio": true,
+   "perfil": {
+    "empresa": "Startup de IA",
+    "rol": "FDE",
+    "imprescindibles": [
+     "programacion",
+     "backend",
+     "frontend",
+     "fullstack",
+     "movil"
+    ],
+    "deseables": [
+     "datos",
+     "ventas",
+     "customer_success",
+     "gestion_proyectos",
+     "pagos",
+     "comunicacion"
+    ],
+    "nivel": "Junior",
+    "sector": "Consultoria",
+    "ciudad": "Madrid",
+    "remoto": true
+   },
+   "ciudad": "Madrid",
+   "remoto": true,
+   "creado": "2026-12-11T21:35:23.200Z",
+   "validacion": {
+    "errores": [],
+    "intentos": 1
+   },
+   "uso": {
+    "modelo": "claude-sonnet-5-5",
+    "entrada": 2424,
+    "salida": 2231
+   }
+  }
+ },
+ "salas": {
+  "S-e4a5a4": {
+   "id": "S-e4a5a4",
+   "retoId": "T-02e992",
+   "equipo": [
+    {
+     "id": "U-782d2c",
+     "nombre": "Ernesto",
+     "rolTitulo": "Ingeniero/a de despliegue en cliente (FDE)",
+     "simulado": false
+    },
+    {
+     "id": "R006",
+     "nombre": "Rubén L.",
+     "rolTitulo": "Analista de datos y pagos",
+     "simulado": true,
+     "ficha": {
+      "rol": "Desarrollador backend",
+      "seniority": "Intermedio",
+      "ciudad": "Madrid",
+      "trayectoria": "Tras unas prácticas en una consultora Big Four manteniendo software de gestión de personal, entró en una fintech de inversión en Madrid. Lleva unos cinco años desarrollando microservicios en la nube.",
+      "objetivos": [
+       "Preparar entrevistas con alguien de dentro",
+       "Cambiar de trabajo"
+      ],
+      "busca": "Ingenieros que trabajen o hayan trabajado en grandes tecnológicas en Madrid o Barcelona, mejor si han sido entrevistadores. Con una hora me vale.",
+      "frustracion": "Pides ayuda y te dicen 'pásame el CV y te refiero' y ya. No es eso, yo quiero entender qué hago mal.",
+      "mentoria": "Preparar algoritmos para entrevistas técnicas, que eso sí lo tengo dominado"
+     }
+    },
+    {
+     "id": "R001",
+     "nombre": "Marisol T.",
+     "rolTitulo": "Responsable de cuenta y proyecto",
+     "simulado": true,
+     "ficha": {
+      "rol": "Arquitecta de proyectos en remoto",
+      "seniority": "Senior",
+      "ciudad": "Sevilla",
+      "trayectoria": "Arquitecta formada entre Latinoamérica y Sevilla. Trabajó casi diez años en Latinoamérica como jefa de proyectos comerciales y residenciales, y desde hace unos cinco trabaja en remoto desde Sevilla para constructoras estadounidenses del sector hotelero, coordinando diseño y compras.",
+      "objetivos": [
+       "Conocer gente en mi ciudad",
+       "Aprender de gente de mi sector"
+      ],
+      "busca": "Arquitectos o project managers en España que trabajen para hoteles, cadenas o promotoras turísticas. Gente que sepa quién contrata de verdad, porque esto no se publica en ningún portal.",
+      "frustracion": "En arquitectura no hay bolsa de empleo como tal, todo va por contactos, y mis contactos están en otro país. Y cuando acabo de currar son las 11 de la noche.",
+      "mentoria": "Trabajar en remoto desde España para constructoras de EE. UU."
+     }
+    }
+   ],
+   "historial": [],
+   "inicio": "2026-12-11T21:54:25.668Z",
+   "entregable": "",
+   "cerrada": false
+  },
+  "S-d9d7c4": {
+   "id": "S-d9d7c4",
+   "retoId": "T-02e992",
+   "equipo": [
+    {
+     "id": "U-782d2c",
+     "nombre": "Ernesto",
+     "rolTitulo": "Ingeniero/a de despliegue en cliente (FDE)",
+     "simulado": false
+    },
+    {
+     "id": "R006",
+     "nombre": "Rubén L.",
+     "rolTitulo": "Analista de datos y pagos",
+     "simulado": true,
+     "ficha": {
+      "rol": "Desarrollador backend",
+      "seniority": "Intermedio",
+      "ciudad": "Madrid",
+      "trayectoria": "Tras unas prácticas en una consultora Big Four manteniendo software de gestión de personal, entró en una fintech de inversión en Madrid. Lleva unos cinco años desarrollando microservicios en la nube.",
+      "objetivos": [
+       "Preparar entrevistas con alguien de dentro",
+       "Cambiar de trabajo"
+      ],
+      "busca": "Ingenieros que trabajen o hayan trabajado en grandes tecnológicas en Madrid o Barcelona, mejor si han sido entrevistadores. Con una hora me vale.",
+      "frustracion": "Pides ayuda y te dicen 'pásame el CV y te refiero' y ya. No es eso, yo quiero entender qué hago mal.",
+      "mentoria": "Preparar algoritmos para entrevistas técnicas, que eso sí lo tengo dominado"
+     }
+    },
+    {
+     "id": "R001",
+     "nombre": "Marisol T.",
+     "rolTitulo": "Responsable de cuenta y proyecto",
+     "simulado": true,
+     "ficha": {
+      "rol": "Arquitecta de proyectos en remoto",
+      "seniority": "Senior",
+      "ciudad": "Sevilla",
+      "trayectoria": "Arquitecta formada entre Latinoamérica y Sevilla. Trabajó casi diez años en Latinoamérica como jefa de proyectos comerciales y residenciales, y desde hace unos cinco trabaja en remoto desde Sevilla para constructoras estadounidenses del sector hotelero, coordinando diseño y compras.",
+      "objetivos": [
+       "Conocer gente en mi ciudad",
+       "Aprender de gente de mi sector"
+      ],
+      "busca": "Arquitectos o project managers en España que trabajen para hoteles, cadenas o promotoras turísticas. Gente que sepa quién contrata de verdad, porque esto no se publica en ningún portal.",
+      "frustracion": "En arquitectura no hay bolsa de empleo como tal, todo va por contactos, y mis contactos están en otro país. Y cuando acabo de currar son las 11 de la noche.",
+      "mentoria": "Trabajar en remoto desde España para constructoras de EE. UU."
+     }
+    }
+   ],
+   "historial": [],
+   "inicio": "2026-12-11T21:55:21.498Z",
+   "entregable": "",
+   "cerrada": false
+  }
+ },
+ "fichas": {},
+ "invitaciones": {},
+ "invitacionesRetos": {
+  "V-a8ad9a": {
+   "id": "V-a8ad9a",
+   "retoId": "T-02e992",
+   "retoTitulo": "El panel de cobros de la cooperativa Mercadillo Vivo",
+   "empresa": "Startup de IA",
+   "rolId": "r2",
+   "rolTitulo": "Analista de datos y pagos",
+   "personaId": "R006",
+   "real": false,
+   "estado": "simulada",
+   "creada": "2026-12-11T22:51:12.259Z"
+  }
+ },
+ "porques": {
+  "302302a747783cc6": {
+   "resumen": "Un equipo de tres personas, todas conexiones nuevas, que combina desarrollo full stack, análisis de pagos y gestión de proyecto para construir el prototipo de cobros y el panel de ventas de Mercadillo Vivo.",
+   "personas": [
+    {
+     "id": "U-782d2c",
+     "porQue": "Cubres el rol de ingeniero/a de despliegue en cliente: por lo que has declarado, aportas programación de software y full stack, algo clave para montar el prototipo de cobro móvil y el panel. Tu perfil actual de Generative AI Engineer encaja con construir rápido en 2 horas.",
+     "companeros": "Trabajarás con Rubén L. (análisis de datos y pagos) y con Marisol T. (cuenta y proyecto). No os conocéis, así que es una conexión nueva con los dos y no hay contactos en común.",
+     "queSeLleva": "Buscas ayuda para encontrar tu primer trabajo y aprender de gente de tu sector: este equipo te da práctica real construyendo un prototipo y la oportunidad de conversar con dos perfiles distintos. Es una buena ocasión para contar qué sabes hacer.",
+     "rompehielos": "Rubén, ¿qué es lo primero que cuidarías en un flujo de cobro desde el móvil para que los puestos se fíen de él?"
+    },
+    {
+     "id": "R006",
+     "porQue": "Aportas el análisis de datos y pagos: por tu historial como desarrollador backend, se infiere que conoces finanzas y control y el mundo fintech. Eso ayuda a definir qué cifras debe mostrar el panel y cómo plantear el cobro.",
+     "companeros": "Te juntas con Ernesto (full stack) y Marisol T. (cuenta y proyecto). Es una conexión nueva con ambos, sin contactos en común.",
+     "queSeLleva": "Buscas cambiar de trabajo y preparar entrevistas con alguien de dentro; Ernesto es ingeniero y puede ser una buena conversación técnica. Aunque no sabemos si ha entrevistado o trabajado en grandes tecnológicas, merece la pena preguntarle.",
+     "rompehielos": "Ernesto, ¿has pasado por procesos de entrevista técnica y qué te habría gustado saber antes de hacerlos?"
+    },
+    {
+     "id": "R001",
+     "porQue": "Aportas la parte de responsable de cuenta y proyecto: por tu trayectoria, se infiere experiencia en ventas B2B y gestión de proyectos. Eso te permite ordenar el trabajo y preparar el plan para presentarlo a la directiva.",
+     "companeros": "Trabajarás con Ernesto (full stack) y Rubén L. (datos y pagos). Es una conexión nueva con ambos y no tenéis contactos en común.",
+     "queSeLleva": "Buscas aprender de gente de tu sector. Aunque este equipo no viene del sector turístico ni de hoteles, puedes practicar cómo coordinar un proyecto técnico y llevarte otra mirada sobre cómo se contrata. Pregunta por sus experiencias.",
+     "rompehielos": "Rubén, Ernesto, ¿cómo os gustaría repartir las tareas para llegar con un plan claro a la presentación a la directiva?"
+    }
+   ],
+   "uso": {
+    "modelo": "claude-sonnet-5-5",
+    "entrada": 1776,
+    "salida": 1124
+   }
+  },
+  "1fbf89dde9be20e7": {
+   "resumen": "Un equipo de tres personas que combina backend de pagos, análisis de datos y producto para diseñar un plan de pagos fiable en hora punta, y en el que nadie se conocía de antes.",
+   "personas": [
+    {
+     "id": "R006",
+     "porQue": "Aportas la base técnica del equipo como ingeniero/a backend senior de pagos: backend y APIs, y por lo que se infiere de tu trayectoria, cloud/SRE y pagos. Eso encaja con evitar pagos perdidos o duplicados cuando el tráfico se multiplica por diez.",
+     "companeros": "Trabajarás con Héctor B. (análisis de datos) y Ernesto (producto de pagos). Es una conexión nueva con ambos y no tenéis contactos en común.",
+     "queSeLleva": "El reto te da un caso real de pagos que puedes enseñar como prueba de tu nivel, algo útil si quieres cambiar de trabajo. Sobre tu petición de conocer ingenieros de grandes tecnológicas, en este equipo no hay datos que lo confirmen, así que tómalo como una ventaja que tendrás que buscar tú.",
+     "rompehielos": "Héctor, ¿qué datos usarías primero para demostrar dónde falló el sistema anterior en hora punta?"
+    },
+    {
+     "id": "R073",
+     "porQue": "Aportas el análisis de datos del equipo, justo lo que hace falta para demostrar con datos dónde falló el sistema anterior. Tu trayectoria en investigación en biología computacional, por lo que se infiere, te da rigor con datos complejos.",
+     "companeros": "Trabajarás con Rubén L. (backend de pagos) y Ernesto (producto de pagos). Es una conexión nueva con los dos y no tenéis contactos en común.",
+     "queSeLleva": "Un proyecto con datos reales y visibilidad que puede ayudarte a cambiar de trabajo. Por otro lado, no hay nadie de genómica en este equipo, así que esa comunidad de Valencia que buscas tendrás que encontrarla por otra vía.",
+     "rompehielos": "Rubén, ¿qué registros o métricas del sistema de pagos crees que serían más fiables para reconstruir qué pasó?"
+    },
+    {
+     "id": "U-782d2c",
+     "porQue": "Aportas la visión de producto del equipo como responsable de producto de pagos, según lo que declaraste. Ayudarás a convertir el análisis y la parte técnica en un plan claro y priorizado.",
+     "companeros": "Trabajarás con Rubén L. (backend de pagos) y Héctor B. (análisis de datos). Es una conexión nueva con ambos y no tenéis contactos en común.",
+     "queSeLleva": "Aprenderás de gente de tu sector y tendrás un proyecto concreto que mostrar mientras buscas tu primer trabajo. Rubén y Héctor también buscan cambiar de trabajo, así que podéis apoyaros.",
+     "rompehielos": "Rubén, ¿qué es lo primero que mirarías para asegurar que ningún pago se cobre dos veces?"
+    }
+   ],
+   "uso": {
+    "modelo": "claude-sonnet-5-5",
+    "entrada": 1741,
+    "salida": 1058
+   }
+  },
+  "5ff80654620af479": {
+   "resumen": "Un equipo de tres personas sin conexiones previas que combina desarrollo full stack, pagos y finanzas, y gestión de proyectos para construir el prototipo de cobros y el panel de ventas de Mercadillo Vivo.",
+   "personas": [
+    {
+     "id": "U-782d2c",
+     "porQue": "Aportas la parte técnica: tu perfil como Generative AI Engineer sugiere que puedes programar y cubrir el full stack del prototipo de cobro y del panel. Ese es el núcleo del rol de ingeniero/a de despliegue en cliente.",
+     "companeros": "Trabajarás con Florencia G. y Marisol T., y con ninguna de las dos habías coincidido antes: son conexiones nuevas, sin contactos en común.",
+     "queSeLleva": "Florencia y Marisol te ofrecen mentoría en su campo, y Marisol además puede revisar tu CV, portfolio o perfil. Eso encaja con lo que buscas: cambiar de trabajo, aprender de gente del sector y encontrar mentor/a.",
+     "rompehielos": "Florencia, Marisol: ¿qué es lo que más os frena cuando una herramienta de cobros o de ventas llega a un negocio pequeño?"
+    },
+    {
+     "id": "R039",
+     "porQue": "Aportas la mirada de pagos y finanzas, inferida de tu rol actual como responsable de administración y finanzas y de tu trayectoria. Eso ayuda a que el cobro desde el móvil y el panel de ventas tengan sentido para los puestos y la directiva.",
+     "companeros": "Trabajarás con Ernesto, que aporta la parte técnica, y con Marisol T., que lleva la gestión del proyecto. Es una conexión nueva con ambos y no tenéis contactos en común.",
+     "queSeLleva": "Marisol puede ofrecerte mentoría y presentarte a gente de su red, lo que suma a tus objetivos de aprender del sector y conocer gente. Además, ofrecerás mentoría a Ernesto y tendrás un buen ejemplo de cómo se trabaja en equipo.",
+     "rompehielos": "Ernesto, Marisol: ¿cómo os imagináis que querrá ver los datos de ventas una persona que lleva un puesto, en vez de un financiero?"
+    },
+    {
+     "id": "R001",
+     "porQue": "Aportas la gestión de proyectos y la visión de cuenta, inferidas de tu trayectoria. Eso ayuda a ordenar las 2 horas y a preparar un plan claro para presentar a la directiva.",
+     "companeros": "Trabajarás con Ernesto y Florencia G., y con ninguno de los dos te conocías: son conexiones nuevas, sin contactos en común.",
+     "queSeLleva": "Florencia te ofrece mentoría y puede presentarte a gente de su red, que encaja con tus objetivos de aprender del sector y conocer gente. Ernesto, por su parte, puede darte una visión más técnica.",
+     "rompehielos": "Florencia, Ernesto: ¿qué os gustaría que la directiva entendiera en los primeros dos minutos de la presentación?"
+    }
+   ],
+   "uso": {
+    "modelo": "claude-sonnet-5-5",
+    "entrada": 2834,
+    "salida": 1073
+   }
+  }
+ }
+}
